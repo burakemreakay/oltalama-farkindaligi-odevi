@@ -1,0 +1,60 @@
+# 🎣 Oltalama (Phishing) Farkındalığı Araştırması ve Uygulama Rehberi
+
+## 1. Araştırmanın Amacı ve Kapsamı
+Bu çalışma, kurumsal ve bireysel siber güvenlikte en sık karşılaşılan sosyal mühendislik saldırı türü olan **oltalama (phishing)** girişimlerini tespit etmeyi amaçlamaktadır. Kurgusal (sentetik) e-posta örnekleri analiz edilerek saldırganların kullandığı uyarı işaretleri (red flags) sınıflandırılmış ve son kullanıcılar için pratik bir **Farkındalık Rehberi** oluşturulmuştur.
+
+---
+
+## 2. Yöntem ve Uygulama Adımları
+Araştırma kapsamında gerçek sistemlere zarar vermemek ve veri gizliliğini korumak amacıyla **sentetik e-posta örnekleri** kullanılmıştır. Analiz şu adımlarla gerçekleştirilmiştir:
+
+1. **Veri Seti Oluşturma:** Farklı senaryolara (bankacılık, kargo, BT destek, ödül/çekiliş) dayalı 5 adet sentetik e-posta örneği kurgulandı.
+2. **Özellik Çıkarımı:** E-postalar gönderici adresi, konu satırı, hitap biçimi, metin tonu, bağlantılar (URL) ve ek dosyalar açısından incelendi.
+3. **Uyarı İşaretlerinin Sınıflandırılması:** Tespit edilen şüpheli bulgular 4 temel kategoride sınıflandırıldı:
+   * *Teknik ve Kimlik Sahteciliği (Spoofing)*
+   * *Psikolojik Manipülasyon ve Aciliyet*
+   * *Bağlantı ve Ek Dosya Anomalileri*
+   * *Dilbilgisi ve Biçimsel Tutarsızlıklar*
+4. **Rehberleştirme:** Sınıflandırılan bulgular, son kullanıcının uygulayabileceği kontrol adımlarına dönüştürüldü.
+
+---
+
+## 3. Sentetik E-posta Analiz Tablosu
+
+| Örnek ID | Senaryo | Tespit Edilen Uyarı İşaretleri | Uyarı Kategorisi | Risk Seviyesi |
+| :--- | :--- | :--- | :--- | :--- |
+| **#01** | Banka Hesap Askıya Alma | `guvenlik@banka-destek1.com` adresi, "24 saat içinde kapatılacak" tehdidi | Teknik Sahtecilik + Aciliyet | Yüksek |
+| **#02** | Kargo Teslimat Hatası | Kısaltılmış şüpheli link (`bit.ly/...`), genel hitap ("Sayın Müşteri") | Bağlantı Anomalisi + Biçimsel | Orta |
+| **#03** | Şirket İçi BT Şifre Sıfırlama | Harf değişikliği (Typosquatting: `sirket-it.com` yerine `sırket-it.com`) | Teknik Sahtecilik | Çok Yüksek |
+| **#04** | Hediye Çeki / Çekiliş | Gerçek dışı vaat, kişisel bilgi talep eden harici form linki | Psikolojik Manipülasyon | Orta |
+| **#05** | Fatura / Ödeme Dekontu | Sıkıştırılmış çalıştırılabilir ek dosya (`Fatura_2026.pdf.exe`) | Ek Dosya Anomalisi | Kritik |
+
+*(Detaylı e-posta metinleri için `ornek_epostalar.md` dosyasına bakınız.)*
+
+---
+
+## 4. Beklenen Somut Çıktı: Son Kullanıcı Oltalama Farkındalık Rehberi
+
+Bir e-postanın oltalama olup olmadığını anlamak için şu **5 Altın Kuralı** uygulayın:
+
+* **1. Gönderici Adresini Kontrol Edin (Görünen Ada Aldanmayın):** Gönderici adı "Kurumsal Banka" görünse bile e-posta uzantısını (`@` işaretinden sonraki kısmı) kontrol edin. Harf oyunlarına (`rn` yerine `m`, `0` yerine `o`) dikkat edin.
+* **2. Aciliyet ve Panik Yaratma Çabalarını Sorgulayın:** *"Hesabınız silinecek"*, *"Son 2 saat"*, *"Yasal işlem başlatılacak"* gibi panik yaratan ifadeler mantıklı düşünmenizi engellemek için kullanılır.
+* **3. Bağlantılara Tıklamadan Önce Önizleme Yapın:** Fare imlecini bağlantının üzerine getirin (tıklamadan) ve sol alt köşede açılan gerçek hedef URL'yi okuyun.
+* **4. Beklenmedik Ek Dosyaları Açmayın:** Özellikle `.exe`, `.scr`, `.zip`, `.iso` veya makro içeren Office dosyalarına karşı temkinli olun. Çift uzantılı dosyalara (`belge.pdf.exe`) kesinlikle tıklamayın.
+* **5. İkinci Bir Kanaldan Doğrulayın:** Şüpheli bir talep aldığınızda, e-postadaki numarayı veya linki kullanmak yerine kurumun resmi web sitesinden veya bilinen telefon numarasından teyit alın.
+
+---
+
+## 5. Sonuç ve Değerlendirme
+
+### Beklenen Davranış ile Bulguların Karşılaştırılması
+* **Beklenen Davranış:** Kullanıcının şüpheli e-postayı açmadan silmesi, bağlantılara tıklamaması, ekleri indirmemesi ve durumu ilgili birime (BT/Siber Güvenlik) raporlamasıdır.
+* **Bulgularla Karşılaştırma:** Analiz edilen sentetik örneklerde saldırganların özellikle *aciliyet hissi* ve *otorite figürü (BT birimi, banka)* kullanarak beklenen güvenli davranışı kırmaya çalıştığı görülmüştür. Teknik bilgisi olmayan bir kullanıcının özellikle **Örnek #03 (Typosquatting)** gibi yüksek benzerlik içeren saldırılarda beklenen davranışı sergilemesi zorlaşmaktadır.
+
+### Araştırmanın Sınırlılıkları
+1. **Sentetik Veri Kullanımı:** Örnekler kurgusal olduğu için gerçek dünyadaki güncel ve karmaşık saldırı kampanyalarının (örneğin yapay zeka destekli kişiselleştirilmiş Spear-Phishing) tüm nüanslarını yansıtmayabilir.
+2. **İnsan Faktörü Ölçümünün Eksikliği:** Bu çalışma yalnızca e-posta metinleri üzerindeki uyarı işaretlerini sınıflandırmış; gerçek kullanıcıların bu örnekler karşısındaki tıklama oranlarını (simülasyon testi) ölçmemiştir.
+
+### Temel Çıkarımlar
+1. **Teknik Filtreler Tek Başına Yeterli Değildir:** E-posta güvenlik duvarları (spam filtreleri) alan adı benzerliklerini veya sosyal mühendislik dilini her zaman yakalayamaz; bu nedenle **son kullanıcı farkındalığı** en kritik savunma katmanıdır.
+2. **Bağlam Bazlı Eğitim Gerekliliği:** Kullanıcılara yalnızca genel kurallar anlatmak yerine, sentetik örnekler üzerinden pratik analiz yaptırmak (uyarı işaretlerini bizzat buldurmak) farkındalık kalıcılığını artırır.
