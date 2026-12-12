@@ -29,7 +29,7 @@ Araştırma kapsamında gerçek sistemlere zarar vermemek ve veri gizliliğini k
 | **#04** | Hediye Çeki / Çekiliş | Gerçek dışı vaat, kişisel bilgi talep eden harici form linki | Psikolojik Manipülasyon | Orta |
 | **#05** | Fatura / Ödeme Dekontu | Sıkıştırılmış çalıştırılabilir ek dosya (`Fatura_2026.pdf.exe`) | Ek Dosya Anomalisi | Kritik |
 
-*(Detaylı e-posta metinleri için `ornek_epostalar.md` dosyasına bakınız.)*
+*(Detaylı e-posta metinleri için `ornek_epostalar` dosyasına bakınız.)*
 
 ---
 
